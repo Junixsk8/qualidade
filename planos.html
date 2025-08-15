@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossos Planos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <audio src="musica.mp3" autoplay></audio>
+    <div class="carta">
+        <p id="texto"></p>
+        <ul id="listaPlanos" style="margin-top: 20px; text-align: left; font-size: 1.2em;"></ul>
+        <a class="botao" href="pagina3.html">Próxima</a>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const planos = [
+            "Podemos jogar UNO 🎴",
+            "Ver um filme 🎬",
+            "Assistir uma série 📺",
+            "Maratonar um anime 🎌",
+            "Assistir um desenho animado 🐭",
+            "Comer pipoca 🍿",
+            "Fazer um brigadeiro de colher 🍫",
+            "Conversar sobre tudo 🗣️",
+            "Ler a Bíblia 📖",
+            "Louvar 🎶",
+            "Orar juntos 🙏",
+            "jogar um jogo 🎮",
+            "Ter um tempo de qualidade ❤️"
+        ];
+
+        escreverTexto("texto", "Nossos planos para hoje 💡", 50, () => {
+            let delay = 500;
+            planos.forEach((plano, i) => {
+                setTimeout(() => {
+                    const li = document.createElement("li");
+                    li.textContent = plano;
+                    document.getElementById("listaPlanos").appendChild(li);
+                }, delay * (i + 1));
+            });
+        });
+    </script>
+</body>
+</html>
